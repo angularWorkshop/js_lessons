@@ -16,6 +16,11 @@ describe('discount calculator', () => {
     expect(calculateFinalPrice(80, 25)).toBe(60);
   });
 
+  it('handles a full 100% discount', () => {
+    expect(calculateDiscountAmount(50, 100)).toBe(50);
+    expect(calculateFinalPrice(50, 100)).toBe(0);
+  });
+
   it('builds a predictable price state', () => {
     expect(buildPriceState(200, 15)).toEqual({
       basePrice: 200,

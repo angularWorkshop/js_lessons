@@ -6,7 +6,7 @@ export function calculateDiscountAmount(basePrice, discountPercent) {
 }
 
 export function calculateFinalPrice(basePrice, discountPercent) {
-  // TODO: use calculateDiscountAmount and return the final price after discount.
+  // TODO: return the price the customer pays after the discount.
   return basePrice;
 }
 
