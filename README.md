@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `validateRegistration`, return field errors and the final `isValid` flag.
 3. In `syncRegistrationUI`, write error messages into the DOM and disable the submit button when the form is invalid.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
