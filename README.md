@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. After the course is loaded, call `api.loadLessons(course.id)`.
 3. Return one summary object with the course title, lesson count, and `ready` status.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
