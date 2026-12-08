@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Return a loading state when `isLoading` is true.
 2. Return an error state when `errorMessage` exists.
 3. Return empty when there is no error and the list is empty, otherwise return success with copied items.
+4. Check in this order: loading, then error, then empty.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
