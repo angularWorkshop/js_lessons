@@ -40,4 +40,10 @@ describe('safe survey input', () => {
       greeting: 'Hello, Guest!',
     });
   });
+
+  it('allows the start only with a valid age and confirmed rules', () => {
+    expect(buildSurveyState(null, '25', true).canStart).toBe(true);
+    expect(buildSurveyState('Mila', '19', false).canStart).toBe(false);
+    expect(buildSurveyState('Mila', '-2', true).canStart).toBe(false);
+  });
 });
