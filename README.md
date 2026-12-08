@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Return the default state in `createNotificationState`.
 2. In `applyRealtimeMessage`, handle `notification` events.
 3. Handle `heartbeat` separately and ignore unsupported types.
+4. Never change the old state: return a new object for every supported event.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
