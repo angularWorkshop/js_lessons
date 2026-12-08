@@ -17,11 +17,7 @@ Finish `src/index.js`.
 
 1. Implement `saveRegistrationDraft` so it stores a normalized JSON draft.
 2. Implement `loadRegistrationDraft` so it restores the draft or returns defaults safely.
-3. Implement `clearRegistrationDraft` so old drafts disappear after cleanup.
+3. Implement `clearRegistrationDraft` so it removes the `DRAFT_KEY` key from storage.
+4. Saved and restored drafts both go through `normalizeDraft`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.

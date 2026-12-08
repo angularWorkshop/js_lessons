@@ -57,4 +57,32 @@ describe('registration draft autosave', () => {
 
     expect(loadRegistrationDraft(storage)).toEqual(createEmptyDraft());
   });
+
+  it('stores the draft as a JSON string and removes the key on clear', () => {
+    const storage = createStorage();
+
+    saveRegistrationDraft(storage, { name: ' Ivan ', email: 'ivan@example.com' });
+
+    expect(storage.getItem(DRAFT_KEY)).toBe(
+      JSON.stringify({ name: 'Ivan', email: 'ivan@example.com', note: '' }),
+    );
+
+    clearRegistrationDraft(storage);
+    expect(storage.getItem(DRAFT_KEY)).toBeNull();
+
+    clearRegistrationDraft(storage);
+    expect(storage.getItem(DRAFT_KEY)).toBeNull();
+  });
+
+  it('normalizes a restored draft with wrong field types', () => {
+    const storage = createStorage({
+      [DRAFT_KEY]: JSON.stringify({ name: 5, email: ' kate@example.com ', note: null }),
+    });
+
+    expect(loadRegistrationDraft(storage)).toEqual({
+      name: '',
+      email: 'kate@example.com',
+      note: '',
+    });
+  });
 });
