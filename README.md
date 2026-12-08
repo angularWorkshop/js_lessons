@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Create a generator function called `createIdGenerator`.
 2. Start from the provided number and increment after every yielded value.
 3. Yield IDs in the format `prefix-number`.
+4. The sequence never ends (`done` stays `false`), `start` may be 0, and every generator keeps its own counter.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
