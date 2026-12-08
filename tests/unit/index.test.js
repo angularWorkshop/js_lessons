@@ -65,4 +65,38 @@ describe('safe postMessage filter', () => {
       reason: '',
     });
   });
+
+  it('checks origin exactly and first, and survives missing data or payload', () => {
+    const allowed = 'https://trusted.example';
+
+    expect(
+      applyThemeMessage(
+        { origin: 'https://trusted.example.evil.com', data: { type: 'chat', payload: null } },
+        allowed,
+        'dark',
+      ),
+    ).toEqual({ accepted: false, theme: 'dark', reason: 'origin' });
+
+    expect(applyThemeMessage({ origin: allowed, data: null }, allowed, 'dark')).toEqual({
+      accepted: false,
+      theme: 'dark',
+      reason: 'type',
+    });
+
+    expect(applyThemeMessage({ origin: allowed, data: 'theme:update' }, allowed)).toEqual({
+      accepted: false,
+      theme: 'light',
+      reason: 'type',
+    });
+
+    expect(applyThemeMessage({ origin: allowed, data: { type: 'theme:update' } }, allowed, 'dark')).toEqual({
+      accepted: false,
+      theme: 'dark',
+      reason: 'payload',
+    });
+
+    expect(
+      applyThemeMessage({ origin: allowed, data: { type: 'theme:update', payload: { theme: 'light' } } }, allowed, 'dark'),
+    ).toEqual({ accepted: true, theme: 'light', reason: '' });
+  });
 });
