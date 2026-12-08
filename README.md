@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Reject messages from the wrong origin.
 2. Reject messages with unsupported types or invalid theme payloads.
 3. Return a stable result object for both accepted and rejected messages.
+4. Check origin (exact match) first, then type, then payload; missing `data` or `payload` must not throw.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
