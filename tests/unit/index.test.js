@@ -61,4 +61,28 @@ describe('task manager async screen', () => {
       query: 'tasks',
     });
   });
+
+  it('treats a missing query as invalid and a result without items as empty', async () => {
+    const api = {
+      searchTasks: vi.fn(async () => ({})),
+    };
+
+    await expect(loadTaskDashboard(api, null)).resolves.toEqual({
+      status: 'invalid',
+      message: 'Enter at least 2 characters',
+      items: [],
+      canRetry: false,
+      query: '',
+    });
+    expect(api.searchTasks).not.toHaveBeenCalled();
+
+    await expect(loadTaskDashboard(api, ' qa ')).resolves.toEqual({
+      status: 'empty',
+      message: 'Nothing found',
+      items: [],
+      canRetry: false,
+      query: 'qa',
+    });
+    expect(api.searchTasks).toHaveBeenCalledWith('qa');
+  });
 });
