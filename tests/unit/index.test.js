@@ -21,6 +21,11 @@ describe('status switch fallback', () => {
     expect(getStatusLabel('syncing', '')).toBe('');
   });
 
+  it('treats null like undefined and ignores the custom label for known codes', () => {
+    expect(getStatusLabel('syncing', null)).toBe('Unknown status');
+    expect(getStatusLabel('draft', 'Custom label')).toBe('Draft');
+  });
+
   it('builds a predictable status state object', () => {
     expect(buildStatusState('published')).toEqual({
       statusCode: 'published',
