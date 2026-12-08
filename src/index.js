@@ -6,7 +6,7 @@ export function escapeHtml(value) {
 }
 
 export function renderCommentCard(author, comment) {
-  // TODO: build the HTML with the escaped comment text
+  // TODO: build the HTML with the escaped author and comment text
   void author;
   void comment;
 }
