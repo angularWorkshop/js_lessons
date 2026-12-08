@@ -9,9 +9,4 @@ Stable values use `const`, changing values use `let`, and the report object conf
 
 The file exports one final object: `declarationsReport`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
