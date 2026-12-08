@@ -24,6 +24,11 @@ describe('string input calculator', () => {
     expect(sumPromptValues('', '5')).toBeNull();
   });
 
+  it('treats zero as a number and a cancelled prompt as missing', () => {
+    expect(sumPromptValues('0', '4')).toBe(4);
+    expect(sumPromptValues('5', null)).toBeNull();
+  });
+
   it('builds a predictable calculator state', () => {
     expect(buildCalculatorState('2', '3')).toEqual({
       firstRawValue: '2',
