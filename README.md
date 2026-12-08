@@ -19,9 +19,4 @@ Finish the files in `src/`.
 2. In `calculate-progress.js`, return a rounded percentage.
 3. In `index.js`, reuse both utilities to build the final student card.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.

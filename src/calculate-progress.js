@@ -1,6 +1,6 @@
 'use strict';
 
 export function calculateProgressPercent(done, total) {
-  // TODO: return 0 when total is 0, otherwise return Math.round(done / total * 100)
+  // TODO: return the share of done lessons as a whole percent; a course with no lessons gives 0
   return null;
 }
