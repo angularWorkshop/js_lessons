@@ -78,4 +78,42 @@ describe('task manager state and storage', () => {
       draft: '',
     });
   });
+
+  it('ignores empty titles and never changes the previous state', () => {
+    const empty = createTaskManagerState();
+    expect(empty).toEqual({ tasks: [], filter: 'all', draft: '' });
+    expect(addTask(empty, '   ')).toBe(empty);
+
+    const one = addTask(empty, 'Plan sprint');
+    const two = addTask(one, 'Fix login');
+
+    expect(empty.tasks).toHaveLength(0);
+    expect(one.tasks).toHaveLength(1);
+    expect(two.tasks[1]).toEqual({ id: 'task-2', title: 'Fix login', done: false });
+  });
+
+  it('toggles without mutating and shows every task for the all filter', () => {
+    const state = createTaskManagerState([
+      { id: 'task-1', title: 'Write docs', done: false },
+      { id: 'task-2', title: 'Ship patch', done: true },
+    ]);
+
+    const toggled = toggleTask(state, 'task-2');
+
+    expect(state.tasks[1].done).toBe(true);
+    expect(toggled.tasks).toEqual([
+      { id: 'task-1', title: 'Write docs', done: false },
+      { id: 'task-2', title: 'Ship patch', done: false },
+    ]);
+    expect(getVisibleTasks(state)).toHaveLength(2);
+  });
+
+  it('falls back for a missing key and unknown saved values', () => {
+    expect(loadTaskView(createStorage())).toEqual({ filter: 'all', draft: '' });
+    expect(
+      loadTaskView(createStorage({
+        [TASK_VIEW_KEY]: JSON.stringify({ filter: 'archived', draft: 7 }),
+      })),
+    ).toEqual({ filter: 'all', draft: '' });
+  });
 });
