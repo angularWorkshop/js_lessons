@@ -46,4 +46,22 @@ describe('render lesson cards', () => {
       firstId: 'dom-1',
     });
   });
+
+  it('replaces cards on a repeated render and clears the container for an empty list', () => {
+    const documentRef = createFakeDocument();
+    const root = createElement(documentRef, 'section');
+
+    root.append(createElement(documentRef, 'p', { text: 'old content' }));
+    renderLessonCards(root, lessons, documentRef);
+    renderLessonCards(root, lessons, documentRef);
+
+    expect(root.querySelectorAll('.lesson-card')).toHaveLength(3);
+
+    expect(buildCardsSnapshot(root, [], documentRef)).toEqual({
+      count: 0,
+      titles: [],
+      firstId: '',
+    });
+    expect(root.querySelectorAll('p')).toHaveLength(0);
+  });
 });
