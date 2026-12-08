@@ -36,4 +36,18 @@ describe('quality gate summary', () => {
       canRelease: true,
     });
   });
+
+  it('treats a check without a passed flag as failed and leaves the input alone', () => {
+    const results = [
+      { name: 'typecheck' },
+      { name: 'test', passed: true },
+    ];
+
+    expect(buildQualityGateSummary(results)).toEqual({
+      passedChecks: ['test'],
+      failedChecks: ['typecheck'],
+      canRelease: false,
+    });
+    expect(results).toEqual([{ name: 'typecheck' }, { name: 'test', passed: true }]);
+  });
 });
