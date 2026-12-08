@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Implement the base state helpers.
 2. Implement add/toggle/filter behavior.
 3. Persist and restore the user view in storage.
+4. Never change the incoming state: return a new one. An empty title returns the same state; a missing key or unknown saved values fall back to `{ filter: 'all', draft: '' }`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
