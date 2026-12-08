@@ -26,4 +26,17 @@ describe('average duration formatting', () => {
       averageLabel: '18.3 min',
     });
   });
+
+  it('keeps one decimal digit for a whole number', () => {
+    expect(formatAverageMinutes(20)).toBe('20.0 min');
+  });
+
+  it('builds the state for zero lessons without NaN', () => {
+    expect(buildAverageDurationState(12, 0)).toEqual({
+      totalMinutes: 12,
+      lessonsCount: 0,
+      averageMinutes: 0,
+      averageLabel: '0.0 min',
+    });
+  });
 });
