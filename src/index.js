@@ -17,6 +17,6 @@ export function buildProfileState(firstName, lastName, city, country) {
 
   return {
     profile,
-    summary: '', // TODO: `${profile.fullName} - ${profile.address.city}, ${profile.address.country}`
+    summary: '', // TODO: text like Anna Lee - Moscow, Russia
   };
 }
