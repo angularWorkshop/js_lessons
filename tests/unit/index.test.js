@@ -13,6 +13,11 @@ describe('lesson numbers while loop', () => {
     expect(buildLessonNumbers(7, 7)).toEqual([7]);
   });
 
+  it('returns an empty list for a reversed range and counts a single lesson', () => {
+    expect(buildLessonNumbers(4, 2)).toEqual([]);
+    expect(buildLessonPlanState(1, 1).count).toBe(1);
+  });
+
   it('builds a predictable lesson plan state object', () => {
     expect(buildLessonPlanState(3, 6)).toEqual({
       firstLesson: 3,
