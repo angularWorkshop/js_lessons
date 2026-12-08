@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. Throw an error when `response.ok` is false.
 3. Parse JSON and return a success state with lesson titles and a message.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
