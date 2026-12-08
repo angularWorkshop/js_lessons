@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Throw an error when step is zero.
 2. Yield values from `from` to `to` inclusively for ascending ranges.
 3. Yield values downward for descending ranges.
+4. The default step is 1, only its size matters (the sign is ignored), and values are computed one at a time on `next()`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
