@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `createSearchState`, return `invalid`, `empty`, `success`, or `error` with a helpful message.
 3. In `syncSearchUI`, write the current state into the DOM.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.

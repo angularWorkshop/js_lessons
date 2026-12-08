@@ -70,4 +70,26 @@ describe('search form state', () => {
     expect(root.querySelector('[data-role="status"]').textContent).toBe('Found 1 lesson');
     expect(root.querySelector('[data-role="count"]').textContent).toBe('1');
   });
+
+  it('uses the plural form for several results', () => {
+    expect(createSearchState('and', lessons)).toEqual({
+      query: 'and',
+      status: 'success',
+      results: [lessons[1], lessons[2]],
+      message: 'Found 2 lessons',
+    });
+  });
+
+  it('reflects an empty input as invalid in the UI', () => {
+    const root = createSearchRoot('   ');
+
+    expect(buildSearchSnapshot(root, lessons)).toEqual({
+      query: '',
+      status: 'invalid',
+      resultTitles: [],
+      message: 'Enter at least 2 characters',
+    });
+    expect(root.querySelector('[data-role="status"]').textContent).toBe('Enter at least 2 characters');
+    expect(root.querySelector('[data-role="count"]').textContent).toBe('0');
+  });
 });
