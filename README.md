@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `readInterfaceState`, read the final values back from the DOM.
 3. In `buildInterfaceSnapshot`, apply the state and return the snapshot.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
