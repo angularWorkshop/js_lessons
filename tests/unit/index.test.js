@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NotificationWidget } from '../../src/index.js';
+import { NotificationWidget, Widget } from '../../src/index.js';
 
 describe('notification widget inheritance', () => {
   it('creates an instance with base and child state', () => {
@@ -34,5 +34,15 @@ describe('notification widget inheritance', () => {
 
     expect(Object.keys(before)).toEqual(['id', 'isMounted', 'message', 'isRead']);
     expect(Object.keys(after)).toEqual(['id', 'isMounted', 'message', 'isRead']);
+  });
+
+  it('stays a Widget, stays read after a second call and leaves the base class alone', () => {
+    const widget = new NotificationWidget('n-4', 'Deleted');
+    widget.markAsRead();
+    widget.markAsRead();
+
+    expect(widget).toBeInstanceOf(Widget);
+    expect(widget.snapshot().isRead).toBe(true);
+    expect(new Widget('w-1').snapshot()).toEqual({ id: 'w-1', isMounted: false });
   });
 });

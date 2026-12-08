@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. In the child constructor, initialize the base widget through `super`.
 2. Implement the method that marks a notification as read.
 3. Extend the base snapshot with child-specific fields.
+4. Do not change `Widget`: its own snapshot stays `{ id, isMounted }`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
