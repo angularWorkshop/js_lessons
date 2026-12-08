@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Build the current path from the parent path and the current item slug.
 2. Add the current path to the result.
 3. Recurse into children and merge their paths into the same array.
+4. A given `parentPath` (like `/shop`) is used as the prefix; missing or `null` children add nothing.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
