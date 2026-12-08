@@ -36,4 +36,19 @@ describe('compose a mini project from modules', () => {
       readyToContinue: true,
     });
   });
+
+  it('marks a finished course as not ready to continue', () => {
+    expect(calculateRemainingLessons(0, 10)).toBe(10);
+    expect(buildWorkshopDashboardState('Oleg', 10, 10)).toEqual({
+      card: {
+        studentName: 'Oleg',
+        track: 'javascript',
+        completedLessons: 10,
+        totalLessons: 10,
+        remainingLessons: 0,
+        label: 'Progress: 10/10',
+      },
+      readyToContinue: false,
+    });
+  });
 });

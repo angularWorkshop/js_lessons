@@ -19,9 +19,4 @@ Finish the files in `src/`.
 2. In `student-card.js`, reuse imported helpers and constants.
 3. In `index.js`, return the final dashboard state.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
