@@ -71,4 +71,24 @@ describe('toggle active menu item', () => {
       activeCount: 1,
     });
   });
+
+  it('stays consistent after repeated and reverse switches', () => {
+    const root = createMenuRoot();
+
+    setActiveMenuItem(root, 'projects');
+    setActiveMenuItem(root, 'projects');
+
+    expect(buildMenuState(root, 'overview')).toEqual({
+      id: 'overview',
+      label: 'Overview',
+      activeCount: 1,
+    });
+
+    const overview = root.querySelector('[data-menu-id="overview"]');
+    const projects = root.querySelector('[data-menu-id="projects"]');
+
+    expect(overview.getAttribute('aria-current')).toBe('page');
+    expect(projects.classList.contains('is-active')).toBe(false);
+    expect(projects.getAttribute('aria-current')).toBe(null);
+  });
 });
