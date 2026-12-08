@@ -81,4 +81,29 @@ describe('registration form validation', () => {
     );
     expect(form.querySelector('[data-role="submit"]').disabled).toBe(true);
   });
+
+  it('accepts a password of exactly 8 characters', () => {
+    expect(
+      validateRegistration({ name: 'Bo', email: 'bo@site.io', password: '12345678' }),
+    ).toEqual({
+      errors: { name: '', email: '', password: '' },
+      isValid: true,
+    });
+  });
+
+  it('clears errors and enables the button for a valid form', () => {
+    const form = createRegistrationForm();
+    form.querySelector('[data-role="error-name"]').textContent = 'Enter your name';
+
+    const state = buildRegistrationState(form);
+
+    expect(state.isValid).toBe(true);
+    expect(state.values).toEqual({
+      name: 'Anna',
+      email: 'anna@example.com',
+      password: 'superpass',
+    });
+    expect(form.querySelector('[data-role="error-name"]').textContent).toBe('');
+    expect(form.querySelector('[data-role="submit"]').disabled).toBe(false);
+  });
 });
