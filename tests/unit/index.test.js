@@ -14,8 +14,15 @@ describe('interactive playground state', () => {
     expect(parseParticipants('0')).toBe(1);
   });
 
+  it('falls back to one participant for invalid input', () => {
+    expect(parseParticipants('abc')).toBe(1);
+    expect(parseParticipants('2.5')).toBe(1);
+    expect(parseParticipants('-2')).toBe(1);
+  });
+
   it('builds seat labels without gaps', () => {
     expect(buildSeatLabels(3)).toEqual(['Seat 1', 'Seat 2', 'Seat 3']);
+    expect(buildSeatLabels(0)).toEqual([]);
   });
 
   it('builds a solo booking snapshot without promo discount', () => {
@@ -48,6 +55,23 @@ describe('interactive playground state', () => {
       participants: 3,
       seatLabels: ['Seat 1', 'Seat 2', 'Seat 3'],
       total: 96,
+      accessLabel: 'Group booking',
+    });
+  });
+
+  it('does not apply the promo to a group of two', () => {
+    expect(
+      buildPlaygroundState({
+        name: 'Lena',
+        participants: '2',
+        pricePerPerson: 30,
+        hasPromo: true,
+      }),
+    ).toEqual({
+      visitorName: 'Lena',
+      participants: 2,
+      seatLabels: ['Seat 1', 'Seat 2'],
+      total: 60,
       accessLabel: 'Group booking',
     });
   });

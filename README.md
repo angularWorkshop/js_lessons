@@ -20,9 +20,4 @@ Finish `src/index.js`.
 2. Implement `buildSeatLabels` with a loop.
 3. Implement `buildPlaygroundState` and return the final snapshot.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
