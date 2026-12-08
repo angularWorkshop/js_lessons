@@ -99,4 +99,16 @@ describe('progress interval', () => {
     expect(state.value).toBe(2);
     expect(state.status).toBe('stopped');
   });
+
+  it('replaces the old interval when started again', () => {
+    const scheduler = createScheduler();
+    const state = createProgressState(10);
+
+    startProgress(state, scheduler, 2, 100);
+    startProgress(state, scheduler, 2, 100);
+    scheduler.tick(1);
+
+    expect(scheduler.pendingCount()).toBe(1);
+    expect(state.value).toBe(2);
+  });
 });
