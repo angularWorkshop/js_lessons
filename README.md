@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `getValue`, return the current private value.
 3. In `buildCounterState`, use two counters and return their values after several operations.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.

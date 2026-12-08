@@ -14,6 +14,17 @@ describe('counter with private state', () => {
     expect(counter.getValue()).toBe(4);
   });
 
+  it('starts from 0 by default and reading the value does not change it', () => {
+    const counter = createCounter();
+
+    expect(counter.getValue()).toBe(0);
+    expect(counter.getValue()).toBe(0);
+
+    counter.increment();
+
+    expect(counter.getValue()).toBe(1);
+  });
+
   it('keeps state private for each counter instance', () => {
     const first = createCounter(0);
     const second = createCounter(10);
