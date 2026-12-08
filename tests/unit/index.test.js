@@ -36,4 +36,17 @@ describe('map products for ui', () => {
       featuredProductName: 'Notebook',
     });
   });
+
+  it('uses null as the featured name when the id is not found', () => {
+    expect(buildCatalogState(products, 'missing').featuredProductName).toBeNull();
+  });
+
+  it('builds an empty catalog from an empty list', () => {
+    expect(buildProductCards([])).toEqual([]);
+    expect(buildCatalogState([], 'p1')).toEqual({
+      cards: [],
+      cardsCount: 0,
+      featuredProductName: null,
+    });
+  });
 });
