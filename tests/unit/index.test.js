@@ -8,9 +8,10 @@ describe('split utilities into modules', () => {
     expect(formatDisplayName('  aNNa  ')).toBe('Anna');
   });
 
-  it('lowercases the rest of the name and handles a one-letter name', () => {
+  it('lowercases the rest of the name and handles short names', () => {
     expect(formatDisplayName('MARIA')).toBe('Maria');
     expect(formatDisplayName('b')).toBe('B');
+    expect(formatDisplayName('   ')).toBe('');
   });
 
   it('calculates the rounded progress percent in a separate module', () => {
