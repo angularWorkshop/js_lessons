@@ -10,6 +10,10 @@ export function createProgressState(max) {
 }
 
 export function startProgress(state, scheduler, step, delay) {
+  if (state.intervalId !== null) {
+    scheduler.clearInterval(state.intervalId);
+  }
+
   state.status = 'running';
   state.intervalId = scheduler.setInterval(() => {
     state.value = Math.min(state.max, state.value + step);
