@@ -17,8 +17,8 @@ export function buildSettingsState(enabled) {
   return {
     originalEmail: original.notifications?.email ?? null,
     updatedEmail: updated.notifications?.email ?? null,
-    smsStillEnabled: null, // TODO: read updated.notifications.sms
-    themeStill: '', // TODO: read updated.appearance.theme
+    smsStillEnabled: null, // TODO: sms flag from the updated settings
+    themeStill: '', // TODO: theme from the updated settings
     sameReference: original === updated,
   };
 }
