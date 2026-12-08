@@ -17,6 +17,12 @@ describe('fix scope visibility', () => {
     );
   });
 
+  it('uses the regular price when the coupon flag is not passed', () => {
+    expect(buildPriceLabel('Oleg')).toBe(
+      'JavaScript Bootcamp: Oleg - regular price',
+    );
+  });
+
   it('returns a snapshot that shows outer and inner scope values', () => {
     expect(buildScopeSnapshot('Anna')).toEqual({
       courseLabel: 'JavaScript Bootcamp',
