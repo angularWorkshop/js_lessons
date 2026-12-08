@@ -38,4 +38,31 @@ describe('safe lesson draft parser', () => {
     expect(result).toEqual(createFallbackDraft());
     expect(restoreDraftTitle('{ broken json')).toBe('Untitled draft');
   });
+
+  it('keeps only title, lessons and status from a valid draft', () => {
+    const result = parseLessonDraft(
+      JSON.stringify({
+        title: 'Loops draft',
+        lessons: [],
+        status: 'draft',
+        author: 'Max',
+      }),
+    );
+
+    expect(result).toEqual({
+      title: 'Loops draft',
+      lessons: [],
+      status: 'draft',
+    });
+  });
+
+  it('returns a fallback draft for null, an empty string and an unknown status', () => {
+    expect(parseLessonDraft('null')).toEqual(createFallbackDraft());
+    expect(parseLessonDraft('')).toEqual(createFallbackDraft());
+    expect(
+      parseLessonDraft(
+        JSON.stringify({ title: 'Old draft', lessons: [], status: 'archived' }),
+      ),
+    ).toEqual(createFallbackDraft());
+  });
 });
