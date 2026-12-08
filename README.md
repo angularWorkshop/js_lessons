@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Collect passed and failed check names separately.
 2. Compute `canRelease` from the failed checks.
 3. Return one stable summary object.
+4. A check without `passed` counts as failed; keep the input order and do not change the input.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
