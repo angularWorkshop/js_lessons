@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Keep every existing script from `baseScripts`.
 2. Add `dev`, `test`, `build`, and `check`.
 3. Make `check` run test and build together.
+4. Return a new object, do not change `baseScripts`; a call without arguments returns only the four standard scripts.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.

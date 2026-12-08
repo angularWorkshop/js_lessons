@@ -23,4 +23,23 @@ describe('workflow scripts map', () => {
       check: 'npm run test && npm run build',
     });
   });
+
+  it('returns a new object and leaves the base scripts untouched', () => {
+    const base = { lint: 'eslint src', build: 'webpack' };
+    const result = buildWorkflowScripts(base);
+
+    expect(result).not.toBe(base);
+    expect(base).toEqual({ lint: 'eslint src', build: 'webpack' });
+    expect(result.lint).toBe('eslint src');
+    expect(result.build).toBe('vite build');
+  });
+
+  it('works without base scripts', () => {
+    expect(buildWorkflowScripts()).toEqual({
+      dev: 'vite',
+      test: 'vitest run',
+      build: 'vite build',
+      check: 'npm run test && npm run build',
+    });
+  });
 });
