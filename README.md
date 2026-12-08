@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. Wait for the course and lessons with `await`.
 3. In `catch`, return an `error` fallback object with empty data.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.

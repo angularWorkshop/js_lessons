@@ -35,4 +35,46 @@ describe('async dashboard fallback', () => {
       status: 'error',
     });
   });
+
+  it('waits for the course and passes its id to the lessons step', async () => {
+    const calls = [];
+    const api = {
+      loadCourse() {
+        calls.push('course');
+        return Promise.resolve({ id: 'empty-course', title: 'Coming soon' });
+      },
+      loadLessons(courseId) {
+        calls.push('lessons:' + courseId);
+        return Promise.resolve([]);
+      },
+    };
+
+    await expect(loadDashboardAsync(api)).resolves.toEqual({
+      courseTitle: 'Coming soon',
+      lessonCount: 0,
+      status: 'ready',
+    });
+    expect(calls).toEqual(['course', 'lessons:empty-course']);
+  });
+
+  it('returns the fallback when the lessons step fails', async () => {
+    const calls = [];
+    const api = {
+      loadCourse() {
+        calls.push('course');
+        return Promise.resolve({ id: 'c-2', title: 'Half loaded' });
+      },
+      loadLessons(courseId) {
+        calls.push('lessons:' + courseId);
+        return Promise.reject(new Error('timeout'));
+      },
+    };
+
+    await expect(loadDashboardAsync(api)).resolves.toEqual({
+      courseTitle: '',
+      lessonCount: 0,
+      status: 'error',
+    });
+    expect(calls).toEqual(['course', 'lessons:c-2']);
+  });
 });
