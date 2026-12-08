@@ -22,4 +22,17 @@ describe('shopping list update', () => {
       lastItem: 'tea',
     });
   });
+
+  it('returns a new array and leaves the original list unchanged', () => {
+    const items = ['milk', 'bread'];
+    const result = addShoppingItem(items, 'tea');
+
+    expect(result).toHaveLength(3);
+    expect(result === items).toBe(false);
+    expect(items).toEqual(['milk', 'bread']);
+  });
+
+  it('adds an item to an empty list', () => {
+    expect(addShoppingItem([], 'tea')).toEqual(['tea']);
+  });
 });
