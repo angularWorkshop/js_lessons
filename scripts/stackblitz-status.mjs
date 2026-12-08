@@ -1,4 +1,7 @@
 import { existsSync, promises as fs, watch } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+// edutec: runner-patch (каждый прогон в отдельном процессе, временный тест не перезапускает проверку)
 import path from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
@@ -20,6 +23,7 @@ const RUN_ONCE = process.env.STACKBLITZ_STATUS_ONCE === '1';
 
 let runNumber = 0;
 let isRunning = false;
+let quietUntil = 0;
 let rerunRequested = false;
 let debounceTimer = null;
 let activeWatchers = [];
@@ -96,7 +100,13 @@ async function refreshWatchers() {
 
   for (const target of targets) {
     try {
-      const watcher = watch(target, () => {
+      const watcher = watch(target, (_event, filename) => {
+        // Временный тест пишется в tests/unit во время прогона: эти события не повод для нового прогона.
+        const relTarget = path.relative(process.cwd(), target);
+        const isTestDir = relTarget === 'tests' || relTarget === path.join('tests', 'unit');
+        if (String(filename ?? '').includes('.stackblitz-index.test') || (isTestDir && (isRunning || Date.now() < quietUntil))) {
+          return;
+        }
         void refreshWatchers();
         scheduleChecks(`change in ${path.relative(process.cwd(), target) || '.'}`);
       });
@@ -158,8 +168,32 @@ async function executeChecks(reason) {
   isRunning = true;
   runNumber += 1;
 
-  printHeading(`Checking exercise status (#${runNumber})`, 'cyan');
-  console.log(colorize('dim', `Reason: ${reason}`));
+  if (!RUN_ONCE) {
+    // Свежий процесс на каждый прогон: модули src/ читаются заново, включая импортированные из index.js.
+    printHeading(`Checking exercise status (#${runNumber})`, 'cyan');
+    console.log(colorize('dim', `Reason: ${reason}`));
+    const code = await new Promise((resolve) => {
+      const child = spawn(process.execPath, [fileURLToPath(import.meta.url)], {
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, STACKBLITZ_STATUS_ONCE: '1', STACKBLITZ_STATUS_CHILD: '1' },
+      });
+      child.stdout.pipe(process.stdout);
+      child.stderr.pipe(process.stderr);
+      child.on('close', (exitCode) => resolve(exitCode ?? 1));
+    });
+    quietUntil = Date.now() + 500;
+    isRunning = false;
+    if (rerunRequested) {
+      rerunRequested = false;
+      void executeChecks('queued file change');
+    }
+    return code;
+  }
+
+  if (!process.env.STACKBLITZ_STATUS_CHILD) {
+    printHeading(`Checking exercise status (#${runNumber})`, 'cyan');
+    console.log(colorize('dim', `Reason: ${reason}`));
+  }
 
   let tests = await runCustomValidation();
 
@@ -240,7 +274,7 @@ if (!RUN_ONCE) {
   const targets = await refreshWatchers();
   console.log(colorize('cyan', 'StackBlitz status runner started.'));
   console.log(colorize('dim', `Watching ${targets.map(target => path.relative(process.cwd(), target) || '.').join(', ')}`));
-} else {
+} else if (!process.env.STACKBLITZ_STATUS_CHILD) {
   console.log(colorize('cyan', 'StackBlitz status runner started in single-run mode.'));
 }
 

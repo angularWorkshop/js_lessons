@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Do not change the cart object or the implementation of `getTotal`.
 2. In `getCheckoutSummary`, invoke the extracted method with the original cart as context.
 3. Return the discounted total together with the cart currency.
+4. Without a discount argument, `getTotal` uses its default of 0; an empty cart totals 0.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
