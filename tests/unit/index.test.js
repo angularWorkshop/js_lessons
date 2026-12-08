@@ -63,4 +63,30 @@ describe('ui preferences storage', () => {
       })),
     ).toEqual(createDefaultPreferences());
   });
+
+  it('normalizes unknown values before saving', () => {
+    const storage = createStorage();
+
+    const result = savePreferences(storage, {
+      theme: 'blue',
+      onlyCompleted: 'yes',
+      query: 42,
+    });
+
+    expect(result).toEqual(createDefaultPreferences());
+    expect(storage.getItem(PREFERENCES_KEY)).toBe(
+      JSON.stringify({ theme: 'light', onlyCompleted: false, query: '' }),
+    );
+  });
+
+  it('normalizes a partial or null value restored from storage', () => {
+    expect(
+      loadPreferences(createStorage({
+        [PREFERENCES_KEY]: JSON.stringify({ theme: 'dark' }),
+      })),
+    ).toEqual({ theme: 'dark', onlyCompleted: false, query: '' });
+    expect(
+      loadPreferences(createStorage({ [PREFERENCES_KEY]: 'null' })),
+    ).toEqual(createDefaultPreferences());
+  });
 });
