@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Walk every comment on the current level.
 2. Count the current comment and the comments inside its children.
 3. Return the total number of comments across the whole tree.
+4. Missing or `null` `children` count as an empty list; an empty discussion gives 0.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
