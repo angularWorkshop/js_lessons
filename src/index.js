@@ -11,7 +11,7 @@ export function syncTodoItemUI(itemNode, todo) {
 
 export function attachTodoDelegation(listNode, todos) {
   // TODO: add one click listener to the list
-  // hint: use event.target.closest('[data-action="toggle"]')
+  // hint: start from the clicked element and walk up to the toggle button and its item
   void listNode;
   void todos;
 }
