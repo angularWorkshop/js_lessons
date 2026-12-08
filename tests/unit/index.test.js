@@ -63,4 +63,36 @@ describe('lesson screen state', () => {
     });
     expect(result.items).not.toBe(items);
   });
+
+  it('checks loading first, then error, then an empty list', () => {
+    expect(
+      buildLessonScreenState({
+        isLoading: true,
+        errorMessage: 'Нет сети',
+        items: [],
+      }).status,
+    ).toBe('loading');
+    expect(
+      buildLessonScreenState({
+        isLoading: false,
+        errorMessage: 'Нет сети',
+        items: [],
+      }),
+    ).toEqual({
+      status: 'error',
+      title: 'Нет сети',
+      canRetry: true,
+      items: [],
+    });
+  });
+
+  it('counts a single lesson in the success title', () => {
+    expect(
+      buildLessonScreenState({
+        isLoading: false,
+        errorMessage: '',
+        items: ['Intro'],
+      }).title,
+    ).toBe('Найдено уроков: 1');
+  });
 });
