@@ -18,6 +18,13 @@ describe('workshop access rules', () => {
     expect(canStartWorkshop(12, true, true)).toBe(false);
   });
 
+  it('includes the exact age boundaries and requires accepted rules', () => {
+    expect(canStartWorkshop(18, true, false)).toBe(true);
+    expect(canStartWorkshop(14, true, true)).toBe(true);
+    expect(canStartWorkshop(13, true, true)).toBe(false);
+    expect(canStartWorkshop(25, false, true)).toBe(false);
+  });
+
   it('builds the correct final state object', () => {
     expect(buildWorkshopAccessState(16, true, true)).toEqual({
       age: 16,
