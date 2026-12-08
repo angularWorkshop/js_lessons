@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. In `mountWidget`, create the interval and register the click listener.
 2. In `destroyWidget`, clear the interval and remove the same listener.
 3. Make repeated destroy calls safe.
+4. The interval calls `onTick` every 1000 ms; `destroyWidget` before `mountWidget` must not call `clearInterval`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
