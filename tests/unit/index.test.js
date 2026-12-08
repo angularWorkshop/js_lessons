@@ -67,4 +67,36 @@ describe('progress interval', () => {
     expect(state.intervalId).toBe(null);
     expect(scheduler.pendingCount()).toBe(0);
   });
+
+  it('clamps the last step to max and ignores later ticks', () => {
+    const scheduler = createScheduler();
+    const state = createProgressState(5);
+
+    startProgress(state, scheduler, 2, 100);
+    scheduler.tick(1);
+
+    expect(state.value).toBe(2);
+    expect(state.status).toBe('running');
+
+    scheduler.tick(2);
+    expect(state.value).toBe(5);
+    expect(state.status).toBe('done');
+
+    scheduler.tick(2);
+    expect(state.value).toBe(5);
+    expect(scheduler.pendingCount()).toBe(0);
+  });
+
+  it('keeps the reached value after a manual stop', () => {
+    const scheduler = createScheduler();
+    const state = createProgressState(10);
+
+    startProgress(state, scheduler, 2, 100);
+    scheduler.tick(1);
+    stopProgress(state, scheduler);
+    scheduler.tick(3);
+
+    expect(state.value).toBe(2);
+    expect(state.status).toBe('stopped');
+  });
 });

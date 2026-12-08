@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. On each tick, increase `state.value` without crossing `state.max`.
 3. When progress reaches `max`, clear the interval and move state to `done`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
