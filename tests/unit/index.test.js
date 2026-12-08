@@ -39,4 +39,43 @@ describe('fetch fallback states', () => {
       message: 'Could not load lessons',
     });
   });
+
+  it('requests /api/lessons and keeps the order of titles', async () => {
+    const calls = [];
+    const fetchImpl = url => {
+      calls.push(url);
+      return Promise.resolve({
+        ok: true,
+        json: () =>
+          Promise.resolve({ items: [{ title: 'Loading' }, { title: 'Empty' }, { title: 'Error' }] }),
+      });
+    };
+
+    await expect(loadLessonsWithFallback(fetchImpl)).resolves.toEqual({
+      status: 'success',
+      lessonTitles: ['Loading', 'Empty', 'Error'],
+      message: 'Loaded lessons',
+    });
+    expect(calls).toEqual(['/api/lessons']);
+  });
+
+  it('returns error without reading the body when the response is not ok', async () => {
+    let jsonCalled = false;
+    const fetchImpl = () =>
+      Promise.resolve({
+        ok: false,
+        status: 503,
+        json: () => {
+          jsonCalled = true;
+          return Promise.resolve({ items: [{ title: 'Stale' }] });
+        },
+      });
+
+    await expect(loadLessonsWithFallback(fetchImpl)).resolves.toEqual({
+      status: 'error',
+      lessonTitles: [],
+      message: 'Could not load lessons',
+    });
+    expect(jsonCalled).toBe(false);
+  });
 });

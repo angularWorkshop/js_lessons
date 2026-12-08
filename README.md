@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. Return `empty` when the response is ok but the items array is empty.
 3. Return `error` with a fallback message when the request fails.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
