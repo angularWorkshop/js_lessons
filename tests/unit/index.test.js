@@ -32,4 +32,21 @@ describe('merge default settings', () => {
   it('does not lose defaults when user settings are empty', () => {
     expect(mergeWorkshopSettings(defaultSettings, {})).toEqual(defaultSettings);
   });
+
+  it('returns a new object and leaves both inputs unchanged', () => {
+    const defaults = { theme: 'light', language: 'ru', pageSize: 10 };
+    const user = { theme: 'dark' };
+    const merged = mergeWorkshopSettings(defaults, user);
+
+    expect(merged).toEqual({ theme: 'dark', language: 'ru', pageSize: 10 });
+    expect(merged === defaults).toBe(false);
+    expect(defaults).toEqual({ theme: 'light', language: 'ru', pageSize: 10 });
+    expect(user).toEqual({ theme: 'dark' });
+  });
+
+  it('uses every user override in the summary', () => {
+    expect(buildSettingsSummary(defaultSettings, { theme: 'dark', pageSize: 25 })).toBe(
+      'Theme: dark, language: ru, page size: 25',
+    );
+  });
 });
