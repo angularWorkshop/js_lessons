@@ -8,6 +8,13 @@ describe('file preview state', () => {
     expect(formatFileSize(2 * 1024 * 1024)).toBe('2.0 MB');
   });
 
+  it('switches units exactly at 1024 bytes and 1024 KB', () => {
+    expect(formatFileSize(0)).toBe('0 B');
+    expect(formatFileSize(1023)).toBe('1023 B');
+    expect(formatFileSize(1024)).toBe('1.0 KB');
+    expect(formatFileSize(1024 * 1024)).toBe('1.0 MB');
+  });
+
   it('creates preview data for image files', () => {
     const file = {
       name: 'avatar.png',
@@ -40,5 +47,25 @@ describe('file preview state', () => {
       previewUrl: '',
     });
     expect(createObjectUrl).not.toHaveBeenCalled();
+  });
+
+  it('treats any image/ type as an image and an empty type as a regular file', () => {
+    const photo = { name: 'photo.jpeg', size: 0, type: 'image/jpeg' };
+    const unknown = { name: 'notes', size: 10, type: '' };
+    const createObjectUrl = vi.fn(() => 'blob:photo.jpeg');
+
+    expect(buildFilePreviewState(photo, createObjectUrl)).toEqual({
+      fileName: 'photo.jpeg',
+      sizeLabel: '0 B',
+      isImage: true,
+      previewUrl: 'blob:photo.jpeg',
+    });
+    expect(buildFilePreviewState(unknown, createObjectUrl)).toEqual({
+      fileName: 'notes',
+      sizeLabel: '10 B',
+      isImage: false,
+      previewUrl: '',
+    });
+    expect(createObjectUrl).toHaveBeenCalledTimes(1);
   });
 });

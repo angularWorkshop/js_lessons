@@ -17,11 +17,7 @@ Finish `src/index.js`.
 
 1. Implement `formatFileSize(bytes)`.
 2. Implement `buildFilePreviewState(file, createObjectUrl)`.
-3. Create preview URLs only for image files.
+3. Create preview URLs only for image files (any `image/...` type).
+4. Units switch at 1024: `1023 B`, `1.0 KB`, `1.0 MB`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
