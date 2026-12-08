@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Update fields in `attributeChangedCallback`.
 2. Build the final HTML in `render`.
 3. Reflect the active state in both text and class name.
+4. Empty or removed `name` and `role` fall back to `Anonymous` and `Guest`; only `"true"` makes the card active.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
