@@ -30,4 +30,11 @@ describe('lost this cart summary', () => {
 
     expect(cart.items).toBe(items);
   });
+
+  it('uses the default discount when none is passed and handles an empty cart', () => {
+    const cart = createCart([{ price: 12.5 }, { price: 17.5 }], 'GBP');
+    expect(getCheckoutSummary(cart)).toEqual({ total: 30, currency: 'GBP' });
+
+    expect(getCheckoutSummary(createCart([]), 0.5)).toEqual({ total: 0, currency: 'USD' });
+  });
 });
