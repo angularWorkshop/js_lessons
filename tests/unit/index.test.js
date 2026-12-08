@@ -30,4 +30,17 @@ describe('set and map basics', () => {
       titleById: 'JSON Basics',
     });
   });
+
+  it('keeps the order of first appearance and handles an empty list', () => {
+    expect(uniqueTags(['b', 'a', 'b', 'c', 'a'])).toEqual(['b', 'a', 'c']);
+    expect(uniqueTags([])).toEqual([]);
+  });
+
+  it('stores one entry per lesson and nothing for unknown ids', () => {
+    const index = buildLessonsIndex(lessons);
+
+    expect(index.size).toBe(2);
+    expect(index.get('js-1')).toBe('Objects Basics');
+    expect(index.get('js-9')).toBeUndefined();
+  });
 });
