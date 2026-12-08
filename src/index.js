@@ -10,6 +10,7 @@ export function escapeHtml(value) {
 }
 
 export function renderCommentCard(author, comment) {
+  const safeAuthor = escapeHtml(author);
   const safeComment = escapeHtml(comment);
-  return '<article><strong>' + author + '</strong><p>' + safeComment + '</p></article>';
+  return '<article><strong>' + safeAuthor + '</strong><p>' + safeComment + '</p></article>';
 }
