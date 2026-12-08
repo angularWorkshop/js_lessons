@@ -17,11 +17,7 @@ Finish `src/index.js`.
 
 1. In `parseLessonDraft`, parse the JSON string inside `try/catch`.
 2. If parsing fails or the object shape is invalid, return a fresh fallback draft.
-3. If the parsed value is valid, return a normalized draft object.
+3. If the parsed value is valid, return a new object with only `title`, `lessons` and `status`.
+4. `null`, an empty string and an unknown status also get the fallback draft.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
