@@ -29,4 +29,12 @@ describe('fix shared reference bug', () => {
       sameReference: false,
     });
   });
+
+  it('copies every field of the profile, not only the name', () => {
+    const original = { displayName: 'Anna', email: 'anna@example.com', level: 2 };
+    const draft = renameDraftProfile(original, 'Max');
+
+    expect(draft).toEqual({ displayName: 'Max', email: 'anna@example.com', level: 2 });
+    expect(original).toEqual({ displayName: 'Anna', email: 'anna@example.com', level: 2 });
+  });
 });
