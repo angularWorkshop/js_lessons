@@ -17,6 +17,15 @@ describe('workshop report modules', () => {
     expect(canShowCertificate({ completedLessons: 7, totalLessons: 8, finalScore: 72 })).toBe(false);
   });
 
+  it('handles edge cases of formatting and rules', () => {
+    expect(formatCurrency(12.5)).toBe('$12.50');
+    expect(formatCurrency(0)).toBe('$0.00');
+    expect(resolveEnrollmentStatus({ isPublished: true, seatsLeft: 0 })).toBe('closed');
+    expect(canShowCertificate({ completedLessons: 8, totalLessons: 8, finalScore: 70 })).toBe(true);
+    expect(canShowCertificate({ completedLessons: 8, totalLessons: 8, finalScore: 69 })).toBe(false);
+    expect(canShowCertificate({ completedLessons: 0, totalLessons: 0, finalScore: 90 })).toBe(false);
+  });
+
   it('builds the final workshop report from separate modules', () => {
     expect(
       buildWorkshopReport(
