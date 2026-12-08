@@ -19,7 +19,7 @@ export function buildStudentCardState(firstName, lastName, completedLessons, tot
     completedLessons,
     totalLessons,
     progressPercent,
-    hasStarted: false, // TODO: completedLessons > 0
-    statusLine: '', // TODO: `${fullName}: ${progressPercent}% completed`
+    hasStarted: false, // TODO: true once at least one lesson is completed
+    statusLine: '', // TODO: name, percent and the word "completed" in one line
   };
 }
