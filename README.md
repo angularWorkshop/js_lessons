@@ -19,9 +19,4 @@ Finish the files inside `src/`.
 2. Complete the rules in `rules.js`.
 3. Compose the final report in `index.js`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
