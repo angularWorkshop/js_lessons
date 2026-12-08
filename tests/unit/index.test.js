@@ -21,4 +21,18 @@ describe('clean display name', () => {
       nameLength: 3,
     });
   });
+
+  it('handles a one-letter name and a name in capitals', () => {
+    expect(normalizeDisplayName(' x ')).toBe('X');
+    expect(normalizeDisplayName('OLGA')).toBe('Olga');
+  });
+
+  it('builds the state for an empty name from Guest', () => {
+    expect(buildDisplayNameState('   ')).toEqual({
+      rawName: '   ',
+      normalizedName: 'Guest',
+      greeting: 'Hello, Guest!',
+      nameLength: 5,
+    });
+  });
 });
