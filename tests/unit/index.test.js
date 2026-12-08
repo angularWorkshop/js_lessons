@@ -40,4 +40,45 @@ describe('promise dashboard chain', () => {
     expect(result.lessonCount).toBe(1);
     expect(result.courseTitle).toBe('Promises');
   });
+
+  it('reports zero lessons for an empty course', async () => {
+    const api = {
+      loadCourse() {
+        return Promise.resolve({ id: 'draft', title: 'Draft course' });
+      },
+      loadLessons() {
+        return Promise.resolve([]);
+      },
+    };
+
+    expect(await loadDashboardWithPromise(api)).toEqual({
+      courseTitle: 'Draft course',
+      lessonCount: 0,
+      status: 'ready',
+    });
+  });
+
+  it('passes a course loading error to the caller and skips the lessons step', async () => {
+    const calls = [];
+    const api = {
+      loadCourse() {
+        calls.push('course');
+        return Promise.reject(new Error('Course is offline'));
+      },
+      loadLessons() {
+        calls.push('lessons');
+        return Promise.resolve([]);
+      },
+    };
+
+    let message = null;
+    try {
+      await loadDashboardWithPromise(api);
+    } catch (error) {
+      message = error.message;
+    }
+
+    expect(message).toBe('Course is offline');
+    expect(calls).toEqual(['course']);
+  });
 });
