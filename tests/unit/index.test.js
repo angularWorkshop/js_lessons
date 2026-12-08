@@ -32,4 +32,41 @@ describe('fetch json success state', () => {
       message: 'Loaded 2 lessons',
     });
   });
+
+  it('returns an empty success state for an empty list', async () => {
+    const fetchImpl = () =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ items: [] }),
+      });
+
+    await expect(loadLessonsSuccessState(fetchImpl)).resolves.toEqual({
+      status: 'success',
+      lessonTitles: [],
+      message: 'Loaded 0 lessons',
+    });
+  });
+
+  it('throws before parsing JSON when the response is not ok', async () => {
+    let jsonCalled = false;
+    const fetchImpl = () =>
+      Promise.resolve({
+        ok: false,
+        status: 500,
+        json: () => {
+          jsonCalled = true;
+          return Promise.resolve({ items: [] });
+        },
+      });
+
+    let message = null;
+    try {
+      await loadLessonsSuccessState(fetchImpl);
+    } catch (error) {
+      message = error.message;
+    }
+
+    expect(message).toBe('Request failed');
+    expect(jsonCalled).toBe(false);
+  });
 });
