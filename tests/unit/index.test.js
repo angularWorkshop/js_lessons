@@ -78,4 +78,44 @@ describe('widget cleanup', () => {
     expect(state.clickHandler).toBe(null);
     expect(state.destroyed).toBe(true);
   });
+
+  it('passes onTick with a 1000 ms delay and stores the same click handler', () => {
+    const state = createWidgetState();
+    const calls = [];
+    const scheduler = {
+      setInterval(callback, delay) {
+        calls.push([callback, delay]);
+        return 7;
+      },
+      clearInterval() {},
+    };
+    const target = createTarget();
+    const onTick = () => {};
+    const onClick = () => {};
+
+    mountWidget(state, scheduler, target, onTick, onClick);
+
+    expect(calls).toEqual([[onTick, 1000]]);
+    expect(state.intervalId).toBe(7);
+    expect(state.clickHandler).toBe(onClick);
+    expect(state.destroyed).toBe(false);
+  });
+
+  it('allows destroy before mount without touching the scheduler', () => {
+    const state = createWidgetState();
+    let cleared = 0;
+    const scheduler = {
+      setInterval() {
+        return 1;
+      },
+      clearInterval() {
+        cleared += 1;
+      },
+    };
+
+    destroyWidget(state, scheduler, createTarget());
+
+    expect(cleared).toBe(0);
+    expect(state.destroyed).toBe(true);
+  });
 });
