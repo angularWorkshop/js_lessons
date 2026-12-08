@@ -99,4 +99,49 @@ describe('dashboard widget lifecycle', () => {
       mounted: false,
     });
   });
+
+  it('registers the refresh callback every 1000 ms and the click handler itself', () => {
+    const state = createDashboardWidgetState();
+    const scheduler = createScheduler();
+    const target = createTarget();
+    const onRefresh = vi.fn();
+    const onClick = vi.fn();
+
+    mountDashboardWidget(state, scheduler, target, onRefresh, onClick);
+
+    expect(scheduler.created).toHaveLength(1);
+    expect(scheduler.created[0].callback).toBe(onRefresh);
+    expect(scheduler.created[0].delay).toBe(1000);
+    expect(target.added).toEqual([{ type: 'click', handler: onClick }]);
+    expect(state.clickHandler).toBe(onClick);
+  });
+
+  it('does nothing harmful when destroyed before mount', () => {
+    const state = createDashboardWidgetState();
+    const scheduler = createScheduler();
+    const target = createTarget();
+
+    destroyDashboardWidget(state, scheduler, target);
+
+    expect(scheduler.cleared).toEqual([]);
+    expect(target.removed).toEqual([]);
+    expect(state).toEqual({ intervalId: null, clickHandler: null, mounted: false });
+  });
+
+  it('blocks the release while resources are active even if every check passed', () => {
+    const passed = [{ name: 'tests', passed: true }];
+
+    expect(buildReleaseSnapshot(passed, { intervalId: 5, clickHandler: null, mounted: true })).toEqual({
+      failedChecks: [],
+      activeResources: 1,
+      canRelease: false,
+      mounted: true,
+    });
+    expect(buildReleaseSnapshot([], { intervalId: null, clickHandler: null, mounted: false })).toEqual({
+      failedChecks: [],
+      activeResources: 0,
+      canRelease: true,
+      mounted: false,
+    });
+  });
 });

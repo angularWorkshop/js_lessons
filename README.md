@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Implement mount and destroy.
 2. Keep destroy idempotent.
 3. Implement the final release snapshot.
+4. Refresh runs every 1000 ms; release is allowed only with no failed checks and no active resources.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
