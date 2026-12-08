@@ -33,4 +33,20 @@ describe('filter and reduce paid orders', () => {
       label: 'Paid orders: 2, total: 50',
     });
   });
+
+  it('sums a single order', () => {
+    expect(calculatePaidTotal([{ id: 'o7', status: 'paid', amount: 7 }])).toBe(7);
+  });
+
+  it('handles a list without paid orders', () => {
+    const unpaid = [{ id: 'o2', status: 'new', amount: 10 }];
+
+    expect(filterPaidOrders(unpaid)).toEqual([]);
+    expect(calculatePaidTotal([])).toBe(0);
+    expect(buildPaidOrdersState(unpaid)).toEqual({
+      paidCount: 0,
+      total: 0,
+      label: 'Paid orders: 0, total: 0',
+    });
+  });
 });

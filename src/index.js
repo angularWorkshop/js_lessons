@@ -17,6 +17,6 @@ export function buildPaidOrdersState(orders) {
   return {
     paidCount: 0, // TODO: number of paid orders
     total,
-    label: '', // TODO: `Paid orders: ${paidOrders.length}, total: ${total}`
+    label: '', // TODO: text like Paid orders: 2, total: 50
   };
 }
