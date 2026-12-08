@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `attachCounterHandlers`, connect click listeners to both buttons and update `state.count`.
 3. In `buildCounterSnapshot`, replay a sequence of clicks and return the final UI snapshot.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
