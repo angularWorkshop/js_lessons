@@ -16,6 +16,19 @@ describe('reuse helper in checks', () => {
     expect(canOpenCertificate(80, 60)).toBe(false);
   });
 
+  it('keeps the certificate locked when one score fails and opens it at exactly 70', () => {
+    expect(canOpenCertificate(70, 70)).toBe(true);
+    expect(canOpenCertificate(65, 90)).toBe(false);
+    expect(buildCheckpointState(65, 90)).toEqual({
+      theoryScore: 65,
+      practiceScore: 90,
+      theoryPassed: false,
+      practicePassed: true,
+      certificateUnlocked: false,
+      label: 'Certificate locked',
+    });
+  });
+
   it('builds a predictable checkpoint state object', () => {
     expect(buildCheckpointState(90, 75)).toEqual({
       theoryScore: 90,
