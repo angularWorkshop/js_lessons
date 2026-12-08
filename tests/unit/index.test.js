@@ -57,4 +57,37 @@ describe('realtime notifications state', () => {
       }),
     ).toEqual(state);
   });
+
+  it('returns new state objects and leaves the previous state untouched', () => {
+    const first = createNotificationState();
+    const second = createNotificationState();
+    expect(first.items).not.toBe(second.items);
+
+    const afterOne = applyRealtimeMessage(first, {
+      type: 'notification',
+      payload: { id: 'a', title: 'A' },
+    });
+    const afterTwo = applyRealtimeMessage(afterOne, {
+      type: 'notification',
+      payload: { id: 'b', title: 'B' },
+    });
+    const afterBeat = applyRealtimeMessage(afterTwo, {
+      type: 'heartbeat',
+      payload: '2026-04-06T15:00:05.000Z',
+    });
+
+    expect(first).toEqual({ items: [], unreadCount: 0, lastHeartbeat: null });
+    expect(afterOne.items).toEqual([{ id: 'a', title: 'A' }]);
+    expect(afterOne.unreadCount).toBe(1);
+    expect(afterTwo).not.toBe(afterOne);
+    expect(afterTwo.items).toEqual([
+      { id: 'b', title: 'B' },
+      { id: 'a', title: 'A' },
+    ]);
+    expect(afterTwo.unreadCount).toBe(2);
+    expect(afterTwo.lastHeartbeat).toBeNull();
+    expect(afterBeat).not.toBe(afterTwo);
+    expect(afterBeat.items).toEqual(afterTwo.items);
+    expect(afterBeat.unreadCount).toBe(2);
+  });
 });
