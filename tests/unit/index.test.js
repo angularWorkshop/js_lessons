@@ -27,4 +27,16 @@ describe('bound notifier callback', () => {
     expect(runLater(formatter, 'first')).toBe('Queue: first');
     expect(runLater(formatter, 'second')).toBe('Queue: second');
   });
+
+  it('keeps its own notifier even when called with another context', () => {
+    const notifier = createNotifier('Draft');
+    const formatter = createSavedFormatter(notifier);
+    const other = createSavedFormatter(createNotifier('Error'));
+
+    expect(formatter.call({ prefix: 'Fake' }, 'kept')).toBe('Draft: kept');
+    expect(runLater(other, 'kept')).toBe('Error: kept');
+
+    notifier.prefix = 'Published';
+    expect(runLater(formatter, 'now')).toBe('Published: now');
+  });
 });
