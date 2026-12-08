@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Implement `buildTaskSearchState`.
 2. Implement `loadTaskDashboard` with async/await.
 3. Distinguish invalid, empty, success, and error correctly.
+4. A query shorter than 2 characters after trimming (including `null`) is invalid, and the API is not called. A result without `items` is empty.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
