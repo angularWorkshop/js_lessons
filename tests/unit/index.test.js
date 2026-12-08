@@ -79,4 +79,15 @@ describe('counter click handlers', () => {
       isDecreaseDisabled: false,
     });
   });
+
+  it('continues from the count already shown on the page', () => {
+    const root = createCounterRoot();
+    root.querySelector('[data-role="count"]').textContent = '5';
+
+    expect(buildCounterSnapshot(root, ['decrease', 'decrease'])).toEqual({
+      count: 3,
+      status: 'Positive',
+      isDecreaseDisabled: false,
+    });
+  });
 });
