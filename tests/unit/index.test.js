@@ -91,4 +91,36 @@ describe('read a DOM summary', () => {
       hasLessons: true,
     });
   });
+
+  it('reports an empty course without lessons', () => {
+    const documentRef = createFakeDocument();
+    const root = createElement(documentRef, 'section', {
+      children: [
+        createElement(documentRef, 'h1', {
+          text: 'Draft course',
+          dataset: { role: 'course-title' },
+        }),
+        createElement(documentRef, 'p', {
+          text: ' Soon ',
+          dataset: { role: 'course-status' },
+        }),
+        createElement(documentRef, 'span', {
+          text: ' 0 ',
+          dataset: { role: 'course-count' },
+        }),
+        createElement(documentRef, 'div'),
+      ],
+    });
+    documentRef.body.append(root);
+
+    expect(buildDomSnapshot(root)).toEqual({
+      summary: {
+        title: 'Draft course',
+        status: 'Soon',
+        lessonsCount: 0,
+      },
+      lessonTitles: [],
+      hasLessons: false,
+    });
+  });
 });

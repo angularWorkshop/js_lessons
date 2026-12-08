@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `readLessonTitles`, return the lesson titles from the DOM.
 3. In `buildDomSnapshot`, reuse both helpers and return the final page state.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
