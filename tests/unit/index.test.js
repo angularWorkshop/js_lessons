@@ -116,16 +116,23 @@ describe('dashboard widget lifecycle', () => {
     expect(state.clickHandler).toBe(onClick);
   });
 
-  it('does nothing harmful when destroyed before mount', () => {
+  it('does nothing harmful when destroyed before mount and still cleans up after mount', () => {
     const state = createDashboardWidgetState();
     const scheduler = createScheduler();
     const target = createTarget();
+    const onClick = vi.fn();
 
     destroyDashboardWidget(state, scheduler, target);
 
     expect(scheduler.cleared).toEqual([]);
     expect(target.removed).toEqual([]);
     expect(state).toEqual({ intervalId: null, clickHandler: null, mounted: false });
+
+    mountDashboardWidget(state, scheduler, target, vi.fn(), onClick);
+    destroyDashboardWidget(state, scheduler, target);
+
+    expect(scheduler.cleared).toEqual([1]);
+    expect(target.removed).toEqual([{ type: 'click', handler: onClick }]);
   });
 
   it('blocks the release while resources are active even if every check passed', () => {
