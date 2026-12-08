@@ -86,4 +86,32 @@ describe('apply interface theme state', () => {
       statusState: 'ready',
     });
   });
+
+  it('removes the dark mode on the way back and handles dark but not ready', () => {
+    const root = createInterfaceRoot();
+
+    applyInterfaceState(root, 'dark', true);
+    applyInterfaceState(root, 'light', false);
+
+    expect(root.classList.contains('page--dark')).toBe(false);
+    expect(readInterfaceState(root)).toEqual({
+      theme: 'light',
+      isDark: false,
+      title: 'Light theme enabled',
+      buttonLabel: 'Switch to dark theme',
+      buttonDisabled: true,
+      status: 'Needs review',
+      statusState: 'pending',
+    });
+
+    expect(buildInterfaceSnapshot(root, 'dark', false)).toEqual({
+      theme: 'dark',
+      isDark: true,
+      title: 'Dark theme enabled',
+      buttonLabel: 'Switch to light theme',
+      buttonDisabled: true,
+      status: 'Needs review',
+      statusState: 'pending',
+    });
+  });
 });
