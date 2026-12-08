@@ -29,6 +29,9 @@ function createScheduler() {
     pendingCount() {
       return tasks.size;
     },
+    delayOf(id) {
+      return tasks.get(id)?.delay ?? null;
+    },
   };
 }
 
@@ -68,5 +71,37 @@ describe('reminder timeout state', () => {
     expect(state.status).toBe('stopped');
     expect(state.timerId).toBe(null);
     expect(scheduler.pendingCount()).toBe(0);
+  });
+
+  it('replaces the previous timeout when started again', () => {
+    const scheduler = createScheduler();
+    const state = createReminderState('Walk');
+
+    startReminder(state, scheduler, 500);
+    const firstId = state.timerId;
+    startReminder(state, scheduler, 800);
+
+    expect(scheduler.pendingCount()).toBe(1);
+    expect(state.timerId).not.toBe(firstId);
+    expect(scheduler.delayOf(state.timerId)).toBe(800);
+
+    scheduler.runById(firstId);
+    expect(state.status).toBe('scheduled');
+    expect(state.firedCount).toBe(0);
+
+    scheduler.runById(state.timerId);
+    expect(state.status).toBe('done');
+    expect(state.firedCount).toBe(1);
+  });
+
+  it('stops safely when nothing is scheduled', () => {
+    const scheduler = createScheduler();
+    const state = createReminderState('Idle');
+
+    stopReminder(state, scheduler);
+
+    expect(state.status).toBe('stopped');
+    expect(state.timerId).toBe(null);
+    expect(state.firedCount).toBe(0);
   });
 });

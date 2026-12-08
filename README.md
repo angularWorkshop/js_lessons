@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In the timeout callback, move the reminder to `done`, save the delivered message, and clear `timerId`.
 3. In `stopReminder`, cancel the timeout and move the reminder to `stopped`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
