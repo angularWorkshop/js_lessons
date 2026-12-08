@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `readActiveMenuItem`, return the id and label of the current active item.
 3. In `buildMenuState`, apply the update and return the final menu state.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
