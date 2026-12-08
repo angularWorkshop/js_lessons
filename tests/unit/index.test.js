@@ -41,4 +41,23 @@ describe('update nested settings', () => {
       sameReference: false,
     });
   });
+
+  it('does not change the original settings object', () => {
+    const original = buildBaseSettings();
+    const updated = updateEmailNotifications(original, false);
+
+    expect(updated.notifications.email).toBe(false);
+    expect(original.notifications.email).toBe(true);
+    expect(updated.notifications === original.notifications).toBe(false);
+  });
+
+  it('builds the state when email stays enabled', () => {
+    expect(buildSettingsState(true)).toEqual({
+      originalEmail: true,
+      updatedEmail: true,
+      smsStillEnabled: false,
+      themeStill: 'light',
+      sameReference: false,
+    });
+  });
 });
