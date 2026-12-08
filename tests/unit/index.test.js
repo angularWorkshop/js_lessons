@@ -23,4 +23,16 @@ describe('id generator', () => {
 
     expect(generator.next().value).toBe('id-5');
   });
+
+  it('never finishes and keeps separate counters in separate generators', () => {
+    const users = createIdGenerator('user', 0);
+    const orders = createIdGenerator('order');
+
+    expect(users.next()).toEqual({ value: 'user-0', done: false });
+    expect(orders.next().value).toBe('order-1');
+    expect(users.next()).toEqual({ value: 'user-1', done: false });
+
+    for (let i = 0; i < 100; i += 1) users.next();
+    expect(users.next().value).toBe('user-102');
+  });
 });
