@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. Do not use `var`.
 3. In `buildScopeSnapshot`, return the expected values after the scope bug is fixed.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
