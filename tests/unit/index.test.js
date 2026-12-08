@@ -31,4 +31,21 @@ describe('access comparisons', () => {
       message: 'Access denied',
     });
   });
+
+  it('denies access when the intro is not completed', () => {
+    expect(getAccessState(20, true, false)).toEqual({
+      isOldEnough: true,
+      hasAccessPayment: true,
+      introCompleted: false,
+      canOpenWorkshop: false,
+      message: 'Access denied',
+    });
+  });
+
+  it('accepts only real booleans, not strings', () => {
+    const state = getAccessState(20, 'true', 'yes');
+    expect(state.hasAccessPayment).toBe(false);
+    expect(state.introCompleted).toBe(false);
+    expect(state.canOpenWorkshop).toBe(false);
+  });
 });
