@@ -7,6 +7,13 @@ describe('safe comment feed', () => {
     expect(escapeHtml('"quote" and \'apostrophe\'')).toBe('&quot;quote&quot; and &#39;apostrophe&#39;');
   });
 
+  it('escapes & first, leaves plain text alone and turns non-strings into text', () => {
+    expect(escapeHtml('&lt;')).toBe('&amp;lt;');
+    expect(escapeHtml('Plain text')).toBe('Plain text');
+    expect(escapeHtml('')).toBe('');
+    expect(escapeHtml(42)).toBe('42');
+  });
+
   it('rejects messages from the wrong origin or wrong type', () => {
     const state = { items: [], rejectedCount: 0 };
 
@@ -63,5 +70,38 @@ describe('safe comment feed', () => {
       }],
       rejectedCount: 0,
     });
+  });
+
+  it('appends to the end without changing the old state and survives broken events', () => {
+    const allowed = 'https://trusted.example';
+    const state = { items: [{ id: 'c-1', authorHtml: 'Ann', textHtml: 'First' }], rejectedCount: 2 };
+
+    const next = applyIncomingComment(
+      state,
+      { origin: allowed, data: { type: 'comment:new', payload: { id: 'c-2', author: 'Bob', text: 'Second' } } },
+      allowed,
+    );
+
+    expect(next).toEqual({
+      items: [
+        { id: 'c-1', authorHtml: 'Ann', textHtml: 'First' },
+        { id: 'c-2', authorHtml: 'Bob', textHtml: 'Second' },
+      ],
+      rejectedCount: 2,
+    });
+    expect(state.items).toHaveLength(1);
+
+    expect(applyIncomingComment(state, { origin: allowed, data: null }, allowed)).toEqual({
+      items: [{ id: 'c-1', authorHtml: 'Ann', textHtml: 'First' }],
+      rejectedCount: 3,
+    });
+    expect(
+      applyIncomingComment(
+        state,
+        { origin: allowed, data: { type: 'comment:new', payload: { id: 3, author: 'Bob', text: 'Hi' } } },
+        allowed,
+      ).rejectedCount,
+    ).toBe(3);
+    expect(state.rejectedCount).toBe(2);
   });
 });

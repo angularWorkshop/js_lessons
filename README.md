@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Implement `escapeHtml`.
 2. Implement `applyIncomingComment`.
 3. Reject invalid events and append safe comment data for valid ones.
+4. Escape `&` first; never change the old state; `null` data must not throw.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
