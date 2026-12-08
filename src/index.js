@@ -15,6 +15,6 @@ export function buildArrayEdgesState(items) {
     count: items.length,
     firstItem: getFirstItem(items),
     lastItem: getLastItem(items),
-    isEmpty: false, // TODO: items.length === 0
+    isEmpty: false, // TODO: true when the array has no items
   };
 }
