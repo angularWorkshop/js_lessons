@@ -2,5 +2,5 @@
 
 export function formatDisplayName(name) {
   const trimmed = name.trim();
-  return trimmed[0].toUpperCase() + trimmed.slice(1).toLowerCase();
+  return trimmed.slice(0, 1).toUpperCase() + trimmed.slice(1).toLowerCase();
 }
