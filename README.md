@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `renderLessonCards`, render all cards into the container.
 3. In `buildCardsSnapshot`, return the final DOM summary after rendering.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
