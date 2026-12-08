@@ -83,4 +83,28 @@ describe('todo event delegation', () => {
       doneCount: 2,
     });
   });
+
+  it('ignores clicks outside the toggle button and toggles back on a second click', () => {
+    const { listNode, todos } = createTodoEnvironment();
+    attachTodoDelegation(listNode, todos);
+
+    const introNode = listNode.querySelector('[data-item-id="intro"]');
+    const introButton = introNode.querySelector('[data-action="toggle"]');
+    const introLabel = introNode.querySelector('[data-role="label"]');
+
+    introButton.dispatchEvent({ type: 'click', bubbles: true });
+    expect(todos[0].done).toBe(true);
+
+    introLabel.dispatchEvent({ type: 'click', bubbles: true });
+    listNode.dispatchEvent({ type: 'click', bubbles: true });
+    expect(todos[0].done).toBe(true);
+    expect(todos[1].done).toBe(true);
+    expect(todos[2].done).toBe(false);
+
+    introButton.dispatchEvent({ type: 'click', bubbles: true });
+    expect(todos[0].done).toBe(false);
+    expect(introNode.classList.contains('is-done')).toBe(false);
+    expect(introNode.querySelector('[data-role="status"]').textContent).toBe('Pending');
+    expect(introButton.textContent).toBe('Mark done');
+  });
 });

@@ -19,9 +19,4 @@ Finish `src/index.js`.
 2. In `attachTodoDelegation`, add one click listener to the list and toggle the correct todo.
 3. In `buildTodoSnapshot`, replay a sequence of delegated clicks and return the final summary.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
