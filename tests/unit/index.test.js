@@ -8,9 +8,20 @@ describe('split utilities into modules', () => {
     expect(formatDisplayName('  aNNa  ')).toBe('Anna');
   });
 
+  it('lowercases the rest of the name and handles a one-letter name', () => {
+    expect(formatDisplayName('MARIA')).toBe('Maria');
+    expect(formatDisplayName('b')).toBe('B');
+  });
+
   it('calculates the rounded progress percent in a separate module', () => {
     expect(calculateProgressPercent(7, 10)).toBe(70);
     expect(calculateProgressPercent(0, 0)).toBe(0);
+  });
+
+  it('rounds the percent to the nearest whole number', () => {
+    expect(calculateProgressPercent(1, 3)).toBe(33);
+    expect(calculateProgressPercent(2, 3)).toBe(67);
+    expect(calculateProgressPercent(0, 5)).toBe(0);
   });
 
   it('builds the final student card from imported helpers', () => {
