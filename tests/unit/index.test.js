@@ -13,6 +13,11 @@ describe('range sum loop', () => {
     expect(sumInclusiveRange(3, 3)).toBe(3);
   });
 
+  it('works with negative numbers and returns 0 when start is greater than end', () => {
+    expect(sumInclusiveRange(-3, -1)).toBe(-6);
+    expect(sumInclusiveRange(5, 2)).toBe(0);
+  });
+
   it('builds a predictable summary object for the finished calculation', () => {
     expect(buildRangeSumState(2, 5)).toEqual({
       start: 2,
