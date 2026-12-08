@@ -16,9 +16,4 @@ The file exports:
 - `statusLine`
 - `repairState`
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.
