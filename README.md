@@ -18,10 +18,6 @@ Finish `src/index.js`.
 1. Implement the methods that set total steps and complete the next step.
 2. Prevent `completedSteps` from going beyond `totalSteps`.
 3. Return a stable snapshot through `getSnapshot`.
+4. A negative total becomes 0; with no steps, `completeStep` does nothing and `isDone` stays `false`.
 
-## Run locally
-
-```bash
-npm install
-npm run test
-```
+Everything runs in StackBlitz: checks rerun every time you save a file.

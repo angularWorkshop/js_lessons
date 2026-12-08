@@ -42,4 +42,29 @@ describe('lesson progress class', () => {
       isDone: true,
     });
   });
+
+  it('treats a negative total as zero and does not complete steps without a total', () => {
+    const progress = new LessonProgress('Closures');
+    progress.setTotalSteps(-3);
+    progress.completeStep();
+
+    expect(progress.getSnapshot()).toEqual({
+      title: 'Closures',
+      totalSteps: 0,
+      completedSteps: 0,
+      isDone: false,
+    });
+  });
+
+  it('keeps separate state in every instance', () => {
+    const first = new LessonProgress('Arrays');
+    const second = new LessonProgress('Objects');
+    first.setTotalSteps(3);
+    second.setTotalSteps(3);
+    first.completeStep();
+
+    expect(first.getSnapshot().completedSteps).toBe(1);
+    expect(first.getSnapshot().isDone).toBe(false);
+    expect(second.getSnapshot().completedSteps).toBe(0);
+  });
 });
