@@ -24,4 +24,13 @@ describe('count nested comments', () => {
   it('treats missing children as empty arrays', () => {
     expect(countComments([{ id: 1 }, { id: 2, children: [] }])).toBe(2);
   });
+
+  it('goes down a deep single thread and accepts null children', () => {
+    const thread = [
+      { id: 1, children: [{ id: 2, children: [{ id: 3, children: [{ id: 4, children: [{ id: 5, children: null }] }] }] }] },
+    ];
+
+    expect(countComments(thread)).toBe(5);
+    expect(thread[0].children[0].children[0].id).toBe(3);
+  });
 });
